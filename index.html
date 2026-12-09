@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>나랑 데이트할래?</title>
+<meta name="claude:search" content="여러 단계로 이어지는 데이트 신청 웹페이지. 좋아요를 누르면 날짜와 시간을 고르고 마지막에 결과를 복사해 보낼 수 있다. 아니요 버튼은 눌러도 도망가고 문구가 바뀐다. 분홍빛 카드 디자인의 장난스러운 고백 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fde6ee;--bg2:#f6d9f0;--card:#fffafcf0;--ink:#3a2530;--sub:#8a6f7c;--pink:#e8386d;--pink2:#ff6b9a;--line:#f0cfdc;--chip:#fff;--dis:#f3dde6;--dis-t:#b79aa7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a1620;--bg2:#241a33;--card:#33202bf0;--ink:#fbe9f0;--sub:#c9a4b4;--line:#5a3a4a;--chip:#3f2735;--dis:#46303c;--dis-t:#8f7482}}
+:root[data-theme="dark"]{--bg1:#2a1620;--bg2:#241a33;--card:#33202bf0;--ink:#fbe9f0;--sub:#c9a4b4;--line:#5a3a4a;--chip:#3f2735;--dis:#46303c;--dis-t:#8f7482}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:radial-gradient(circle at 20% 15%,var(--bg1),transparent 60%),radial-gradient(circle at 80% 85%,var(--bg2),transparent 55%),var(--bg1);background-color:var(--bg1);color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.card{position:relative;z-index:2;width:min(360px,calc(100vw - 32px));background:var(--card);border-radius:28px;padding:28px 26px 30px;box-shadow:0 20px 60px rgba(232,56,109,.18);backdrop-filter:blur(8px);transition:transform .3s}
+.dots{display:flex;justify-content:center;gap:6px;margin-bottom:22px}
+.dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:.3s}
+.dots i.on{width:22px;background:var(--pink)}
+h1{font-family:'Jua','Gowun Dodum',sans-serif;font-weight:400;font-size:26px;margin:0 0 8px;line-height:1.3}
+p.sub{margin:0 0 20px;color:var(--sub);font-size:14px;line-height:1.6}
+.step{display:none;animation:in .35s ease}
+.step.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:12px;justify-content:center;align-items:center;min-height:56px;position:relative}
+button{font-family:inherit;cursor:pointer;border:0}
+.btn{background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;font-size:16px;padding:13px 26px;border-radius:99px;box-shadow:0 8px 20px rgba(232,56,109,.35);transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.wide{width:100%}
+.btn:disabled{background:var(--dis);color:var(--dis-t);box-shadow:none;cursor:not-allowed}
+.ghost{background:var(--chip);color:var(--ink);border:1px solid var(--line);padding:12px 22px;border-radius:99px;font-size:15px}
+.note{text-align:center;color:var(--sub);font-size:12px;margin-top:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chip{background:var(--chip);border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:99px;font-size:14px}
+.chip.sel{background:var(--pink);color:#fff;border-color:var(--pink)}
+label{display:block;font-size:12px;color:var(--sub);margin:0 0 6px}
+input[type=date]{width:100%;font-family:inherit;font-size:15px;padding:13px 14px;border:1px solid var(--line);border-radius:14px;background:var(--chip);color:var(--ink);margin-bottom:12px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-offset:2px}
+.sum{background:var(--chip);border:1px dashed var(--line);border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.8;margin-bottom:16px}
+.foods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.food{background:var(--chip);border:2px solid var(--line);border-radius:16px;padding:8px 6px 10px;color:var(--ink);text-align:center;transition:.2s}
+.food b{display:block;font-size:32px;font-weight:400;background:linear-gradient(135deg,var(--bg1),var(--bg2));border-radius:12px;padding:10px 0;margin-bottom:6px}
+.food u{display:block;text-decoration:none;font-size:13px}
+.food em{display:block;font-style:normal;font-size:10px;color:var(--sub);margin-top:2px;line-height:1.3}
+.food.sel{border-color:var(--pink);transform:translateY(-2px);box-shadow:0 6px 14px rgba(232,56,109,.25)}
+#no{transition:left .3s cubic-bezier(.3,1.6,.5,1),top .3s cubic-bezier(.3,1.6,.5,1),transform .35s,opacity .3s}
+#big{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:color-mix(in srgb,var(--bg1) 88%,transparent);font-family:'Jua','Gowun Dodum',sans-serif;font-size:clamp(34px,10vw,64px);line-height:1.35;color:var(--pink)}
+#big.on{display:flex}
+#big span{animation:pop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.fx{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fx span{position:absolute;top:-30px;animation:fall linear forwards;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg1);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:5}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.step{animation:none}.fx{display:none}}
+</style>
+</head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<main class="card" id="card">
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+
+  <section class="step on" data-s="0">
+    <h1>🌸 나랑 데이트할래? 🌸</h1>
+    <p class="sub">잠깐이라도 좋아. 오늘 너랑 같이 있고 싶어서 이렇게 물어봐.</p>
+    <div class="row" id="row0">
+      <button class="btn" id="yes">좋아요 ♥</button>
+      <button class="ghost" id="no">아니요 👋</button>
+    </div>
+    <p class="note" id="note0">승낙하지 않아도 괜찮아 🥲</p>
+  </section>
+
+  <section class="step" data-s="1">
+    <h1>언제 만날까? 💕</h1>
+    <p class="sub">네가 편한 날로 골라줘. 나는 아무 때나 좋아.</p>
+    <div class="chips" id="chips">
+      <button class="chip" data-d="0">오늘</button>
+      <button class="chip" data-d="1">내일</button>
+      <button class="chip" data-d="w">이번 주말</button>
+    </div>
+    <label for="date">날짜 직접 고르기</label>
+    <input type="date" id="date">
+    <button class="btn wide" id="n1" disabled>아직 날짜를 고르지 않았어</button>
+  </section>
+
+  <section class="step" data-s="2">
+    <h1>뭐 먹을까? 😋</h1>
+    <p class="sub">마음에 드는 걸 골라줘. 여러 개도 괜찮아.</p>
+    <div class="foods" id="foods">
+      <button class="food" data-n="돈카츠"><b>🍱</b><u>돈카츠</u><em>정은이가 좋아하는</em></button>
+      <button class="food" data-n="마라탕"><b>🌶️</b><u>마라탕</u><em>정은이가 좋아하는</em></button>
+      <button class="food" data-n="연어"><b>🍣</b><u>연어</u><em>정은이가 좋아하는</em></button>
+      <button class="food" data-n="고기"><b>🥩</b><u>고기</u><em>정은이가 좋아하는</em></button>
+      <button class="food" data-n="꼬치"><b>🍢</b><u>꼬치</u><em>승현이가 노래 부르는</em></button>
+      <button class="food" data-n="만나는 날 끌리는 거"><b>💘</b><u>끌리는 거</u><em>만나는 날 정하자</em></button>
+    </div>
+    <label for="time">시간</label>
+    <div class="chips" id="times">
+      <button class="chip">점심</button><button class="chip">오후</button><button class="chip">저녁</button>
+    </div>
+    <button class="btn wide" id="n2" disabled>먹고 싶은 걸 골라줘</button>
+  </section>
+
+  <section class="step" data-s="3">
+    <h1>약속 완료! 🎉</h1>
+    <p class="sub">고마워. 이대로 나한테 보내줘.</p>
+    <div class="sum" id="sum"></div>
+    <button class="btn wide" id="copy">약속 복사해서 보내기</button>
+    <p class="note"><button class="ghost" id="again" style="padding:6px 14px;font-size:12px">처음부터 다시</button></p>
+  </section>
+</main>
+<div id="big" aria-live="polite"><span>느좋 승현이랑<br>데이트 해야겠는걸? 💗</span></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var state={date:'',act:'',time:''},step=0;
+  var steps=[].slice.call(document.querySelectorAll('.step')),dots=[].slice.call($('dots').children);
+  function go(n){step=n;steps.forEach(function(s,i){s.classList.toggle('on',i===n)});dots.forEach(function(d,i){d.classList.toggle('on',i===n)})}
+
+  /* 하트 배경 */
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function heart(burst){
+    if(reduce)return;
+    var s=document.createElement('span');
+    s.textContent=['💗','💖','🌸','💕'][Math.floor(Math.random()*4)];
+    s.style.left=Math.random()*100+'vw';
+    s.style.fontSize=(10+Math.random()*(burst?24:14))+'px';
+    var t=burst?3+Math.random()*2:7+Math.random()*6;
+    s.style.animationDuration=t+'s';
+    $('fx').appendChild(s);
+    setTimeout(function(){s.remove()},t*1000);
+  }
+  setInterval(heart,1400);
+
+  /* 1단계: 아니요 버튼은 도망간다 */
+  var msgs=['정말? 🥺','다시 생각해봐 💭','한 번만… 🙏','나 울지도 몰라 😢','아니요는 고장났어 🛠️','그냥 좋아요 눌러줘 💗'];
+  var tries=0,noBtn=$('no'),yesBtn=$('yes');
+  function dodge(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    if(tries>=6)return;
+    tries++;
+    var sc=1+tries*.1;
+    yesBtn.style.transform='scale('+sc+')';
+    yesBtn.style.margin='0 '+(sc-1)*30+'px';
+    if(tries>=6){
+      noBtn.style.transform='scale(.2)';noBtn.style.opacity='0';noBtn.style.pointerEvents='none';
+      setTimeout(function(){if(tries>=6)noBtn.style.display='none'},350);
+      $('note0').textContent='이제 좋아요만 남았어 💗';
+      return;
+    }
+    noBtn.textContent=msgs[(tries-1)%msgs.length];
+    hop();
+    $('note0').textContent='아니요를 '+tries+'번 눌렀어 🥹';
+  }
+  function hop(){
+    if(noBtn.parentNode!==document.body){
+      var r=noBtn.getBoundingClientRect();
+      noBtn.style.position='fixed';noBtn.style.margin='0';noBtn.style.zIndex='6';
+      noBtn.style.left=r.left+'px';noBtn.style.top=r.top+'px';
+      document.body.appendChild(noBtn);
+    }
+    var w=noBtn.offsetWidth,h=noBtn.offsetHeight;
+    noBtn.style.left=(8+Math.random()*Math.max(0,innerWidth-w-16))+'px';
+    noBtn.style.top=(8+Math.random()*Math.max(0,innerHeight-h-16))+'px';
+  }
+  noBtn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&tries<6&&Math.random()<.5)hop()});
+  noBtn.addEventListener('pointerdown',dodge);
+  noBtn.addEventListener('click',function(e){e.preventDefault();if(e.detail===0)dodge(e)});
+  yesBtn.addEventListener('click',function(){
+    var n=tries>=6?50:18;
+    for(var i=0;i<n;i++)setTimeout(function(){heart(true)},i*50);
+    if(tries>=6){
+      var b=$('big');b.classList.add('on');
+      setTimeout(function(){b.classList.remove('on');go(1)},2600);
+    }else go(1);
+  });
+
+  /* 2단계: 날짜 */
+  function fmt(d){var m=('0'+(d.getMonth()+1)).slice(-2),dd=('0'+d.getDate()).slice(-2);return d.getFullYear()+'-'+m+'-'+dd}
+  function label(v){
+    var p=v.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]),w='일월화수목금토'[d.getDay()];
+    return (+p[1])+'월 '+(+p[2])+'일 ('+w+')';
+  }
+  function setDate(v){
+    state.date=v;$('date').value=v;
+    var b=$('n1');b.disabled=!v;b.textContent=v?'이 날 만나요 💌':'아직 날짜를 고르지 않았어';
+  }
+  var today=new Date();$('date').min=fmt(today);
+  [].forEach.call($('chips').children,function(c){
+    c.addEventListener('click',function(){
+      [].forEach.call($('chips').children,function(x){x.classList.remove('sel')});
+      c.classList.add('sel');
+      var d=new Date(),k=c.dataset.d;
+      if(k==='1')d.setDate(d.getDate()+1);
+      else if(k==='w'){var add=(6-d.getDay()+7)%7;d.setDate(d.getDate()+(add||7))}
+      setDate(fmt(d));
+    });
+  });
+  $('date').addEventListener('change',function(){
+    [].forEach.call($('chips').children,function(x){x.classList.remove('sel')});
+    setDate(this.value);
+  });
+  $('n1').addEventListener('click',function(){if(state.date)go(2)});
+
+  /* 3단계: 활동·시간 */
+  function pick(box,key){
+    [].forEach.call(box.children,function(c){
+      c.addEventListener('click',function(){
+        [].forEach.call(box.children,function(x){x.classList.remove('sel')});
+        c.classList.add('sel');state[key]=c.textContent;
+        var ok=state.act&&state.time,b=$('n2');
+        b.disabled=!ok;b.textContent=ok?'약속 잡기 ♥':(state.act?'시간도 골라줘':'하나씩 골라줘');
+      });
+    });
+  }
+  pick($('times'),'time');
+  function upd(){var ok=state.act&&state.time,b=$('n2');b.disabled=!ok;b.textContent=ok?'이걸로 할래 💗':(state.act?'시간도 골라줘':'먹고 싶은 걸 골라줘')}
+  [].forEach.call($('foods').children,function(c){
+    c.addEventListener('click',function(){
+      c.classList.toggle('sel');
+      state.act=[].map.call(document.querySelectorAll('.food.sel'),function(x){return x.dataset.n}).join(', ');
+      upd();
+    });
+  });
+  [].forEach.call($('times').children,function(c){c.addEventListener('click',upd)});
+  $('n2').addEventListener('click',function(){
+    var t='💌 데이트 약속\n📅 '+label(state.date)+' '+state.time+'\n🍽️ '+state.act+'\n\n그날 꼭 만나요!';
+    $('sum').innerHTML='📅 '+label(state.date)+' · '+state.time+'<br>🍽️ '+state.act;
+    $('sum').dataset.t=t;
+    for(var i=0;i<40;i++)setTimeout(function(){heart(true)},i*70);
+    go(3);
+  });
+
+  /* 4단계 */
+  function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
+  $('copy').addEventListener('click',function(){
+    var t=$('sum').dataset.t||'';
+    function ok(){toast('복사했어! 이제 붙여넣어서 보내줘 💗')}
+    try{navigator.clipboard.writeText(t).then(ok,fallback)}catch(e){fallback()}
+    function fallback(){
+      var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
+      try{document.execCommand('copy');ok()}catch(e){toast('복사가 막혀 있어. 직접 적어서 보내줘!')}
+      a.remove();
+    }
+  });
+  $('again').addEventListener('click',function(){
+    state={date:'',act:'',time:''};tries=0;
+    noBtn.textContent='아니요 👋';noBtn.style.cssText='';$('row0').appendChild(noBtn);yesBtn.style.transform='';yesBtn.style.margin='';
+    $('note0').textContent='승낙하지 않아도 괜찮아 🥲';
+    setDate('');
+    [].forEach.call(document.querySelectorAll('.chip.sel,.food.sel'),function(x){x.classList.remove('sel')});
+    $('n2').disabled=true;$('n2').textContent='먹고 싶은 걸 골라줘';
+    go(0);
+  });
+})();
+</script>
+</body>
+</html>
