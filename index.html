@@ -15,7 +15,7 @@
 html,body{height:100%;margin:0}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{background:radial-gradient(circle at 20% 15%,var(--bg1),transparent 60%),radial-gradient(circle at 80% 85%,var(--bg2),transparent 55%),var(--bg1);background-color:var(--bg1);color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+body{background:#fff4b8;color:var(--ink);font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .card{position:relative;z-index:2;width:min(360px,calc(100vw - 32px));background:var(--card);border-radius:28px;padding:28px 26px 30px;box-shadow:0 20px 60px rgba(232,56,109,.18);backdrop-filter:blur(8px);transition:transform .3s}
 .dots{display:flex;justify-content:center;gap:6px;margin-bottom:22px}
 .dots i{width:7px;height:7px;border-radius:99px;background:var(--line);transition:.3s}
@@ -56,7 +56,42 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg1);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;transition:.3s;z-index:5}
 .toast.on{opacity:1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:#141115}}
+:root[data-theme="dark"] body{background:#141115}
 @media (prefers-reduced-motion:reduce){.step{animation:none}.fx{display:none}}
+
+:root{--card:#fff;--line:#e6e1e3;--chip:#fff;--pink:#c4506b;--pink2:#c4506b;--sub:#7b7276;--ink:#2a2427;--dis:#efecee;--dis-t:#a39ba0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#201b1e;--line:#3a3337;--chip:#2a2427;--ink:#f1ecee;--sub:#a99fa4;--dis:#332d31;--dis-t:#7f767b}}
+:root[data-theme="dark"]{--card:#201b1e;--line:#3a3337;--chip:#2a2427;--ink:#f1ecee;--sub:#a99fa4;--dis:#332d31;--dis-t:#7f767b}
+.card{box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.btn{background:var(--pink);box-shadow:none}
+.food b{background:var(--dis)}
+.food.sel{box-shadow:none}
+#big{background:var(--card);color:var(--ink)}
+:root{--pink:#ffd21f;--pink2:#ffd21f}
+.btn{color:#3a2f00;font-weight:700;box-shadow:0 6px 16px rgba(255,190,0,.4)}
+.btn:disabled{box-shadow:none}
+.chip.sel{color:#3a2f00;border-color:#ffc400}
+.food b{background:#fff1a8}
+.food.sel{border-color:#ffc400;background:#fff9d6;color:#2a2427}
+.food.sel em{color:#6b5a1a}
+.dots i.on{background:#ffc400}
+.card{box-shadow:0 14px 40px rgba(220,170,0,.25)}
+input:focus-visible,button:focus-visible{outline-color:#e6b000}
+
+@media (max-width:560px){
+.card{width:100%;height:100%;border-radius:0;box-shadow:none;padding:32px 22px;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;backdrop-filter:none}
+h1{font-size:30px}
+p.sub{font-size:16px}
+.btn{font-size:18px;padding:15px 30px}
+.ghost{font-size:17px;padding:14px 26px}
+.chip{font-size:16px;padding:10px 18px}
+input[type=date]{font-size:17px;padding:15px}
+.food b{font-size:42px;padding:14px 0}
+.food u{font-size:15px}
+.food em{font-size:11px}
+.dots{margin-bottom:28px}
+}
 </style>
 </head>
 <body>
@@ -65,18 +100,18 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
 
   <section class="step on" data-s="0">
-    <h1>🌸 나랑 데이트할래? 🌸</h1>
-    <p class="sub">잠깐이라도 좋아. 오늘 너랑 같이 있고 싶어서 이렇게 물어봐.</p>
+    <h1>정은 누나,<br>나랑 데이트할래요?</h1>
+    <p class="sub">잠깐이라도 좋아요. 누나랑 같이 있고 싶어서 이렇게 물어봐요.</p>
     <div class="row" id="row0">
-      <button class="btn" id="yes">좋아요 ♥</button>
-      <button class="ghost" id="no">아니요 👋</button>
+      <button class="btn" id="yes">좋아요</button>
+      <button class="ghost" id="no">아니요</button>
     </div>
-    <p class="note" id="note0">승낙하지 않아도 괜찮아 🥲</p>
+    <p class="note" id="note0">승낙 안 해도 괜찮아요</p>
   </section>
 
   <section class="step" data-s="1">
-    <h1>언제 만날까? 💕</h1>
-    <p class="sub">네가 편한 날로 골라줘. 나는 아무 때나 좋아.</p>
+    <h1>언제 만날까요?</h1>
+    <p class="sub">누나가 편한 날로 골라줘요. 난 아무 때나 좋아요.</p>
     <div class="chips" id="chips">
       <button class="chip" data-d="0">오늘</button>
       <button class="chip" data-d="1">내일</button>
@@ -84,36 +119,36 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
     </div>
     <label for="date">날짜 직접 고르기</label>
     <input type="date" id="date">
-    <button class="btn wide" id="n1" disabled>아직 날짜를 고르지 않았어</button>
+    <button class="btn wide" id="n1" disabled>아직 날짜를 고르지 않았어요</button>
   </section>
 
   <section class="step" data-s="2">
-    <h1>뭐 먹을까? 😋</h1>
-    <p class="sub">마음에 드는 걸 골라줘. 여러 개도 괜찮아.</p>
+    <h1>뭐 먹을까요?</h1>
+    <p class="sub">마음에 드는 걸 골라줘요. 여러 개도 괜찮아요.</p>
     <div class="foods" id="foods">
       <button class="food" data-n="돈카츠"><b>🍱</b><u>돈카츠</u><em>정은이가 좋아하는</em></button>
       <button class="food" data-n="마라탕"><b>🌶️</b><u>마라탕</u><em>정은이가 좋아하는</em></button>
       <button class="food" data-n="연어"><b>🍣</b><u>연어</u><em>정은이가 좋아하는</em></button>
       <button class="food" data-n="고기"><b>🥩</b><u>고기</u><em>정은이가 좋아하는</em></button>
       <button class="food" data-n="꼬치"><b>🍢</b><u>꼬치</u><em>승현이가 노래 부르는</em></button>
-      <button class="food" data-n="만나는 날 끌리는 거"><b>💘</b><u>끌리는 거</u><em>만나는 날 정하자</em></button>
+      <button class="food" data-n="만나는 날 끌리는 거"><b>💘</b><u>끌리는 거</u><em>만나는 날 정해요</em></button>
     </div>
     <label for="time">시간</label>
     <div class="chips" id="times">
       <button class="chip">점심</button><button class="chip">오후</button><button class="chip">저녁</button>
     </div>
-    <button class="btn wide" id="n2" disabled>먹고 싶은 걸 골라줘</button>
+    <button class="btn wide" id="n2" disabled>먹고 싶은 걸 골라줘요</button>
   </section>
 
   <section class="step" data-s="3">
-    <h1>약속 완료! 🎉</h1>
-    <p class="sub">고마워. 이대로 나한테 보내줘.</p>
+    <h1>약속 완료</h1>
+    <p class="sub">고마워요 누나. 이대로 나한테 보내줘요.</p>
     <div class="sum" id="sum"></div>
     <button class="btn wide" id="copy">약속 복사해서 보내기</button>
     <p class="note"><button class="ghost" id="again" style="padding:6px 14px;font-size:12px">처음부터 다시</button></p>
   </section>
 </main>
-<div id="big" aria-live="polite"><span>느좋 승현이랑<br>데이트 해야겠는걸? 💗</span></div>
+<div id="big" aria-live="polite"><span>느좋 승현이랑<br>데이트 해야겠는걸?</span></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -128,7 +163,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
   function heart(burst){
     if(reduce)return;
     var s=document.createElement('span');
-    s.textContent=['💗','💖','🌸','💕'][Math.floor(Math.random()*4)];
+    s.textContent='💗';
     s.style.left=Math.random()*100+'vw';
     s.style.fontSize=(10+Math.random()*(burst?24:14))+'px';
     var t=burst?3+Math.random()*2:7+Math.random()*6;
@@ -136,10 +171,9 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
     $('fx').appendChild(s);
     setTimeout(function(){s.remove()},t*1000);
   }
-  setInterval(heart,1400);
 
   /* 1단계: 아니요 버튼은 도망간다 */
-  var msgs=['정말? 🥺','다시 생각해봐 💭','한 번만… 🙏','나 울지도 몰라 😢','아니요는 고장났어 🛠️','그냥 좋아요 눌러줘 💗'];
+  var msgs=['정말요?','다시 생각해봐요','한 번만…','나 울지도 몰라요','아니요는 고장났어요','그냥 좋아요 눌러주세요'];
   var tries=0,noBtn=$('no'),yesBtn=$('yes');
   function dodge(e){
     if(e&&e.preventDefault)e.preventDefault();
@@ -151,12 +185,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
     if(tries>=6){
       noBtn.style.transform='scale(.2)';noBtn.style.opacity='0';noBtn.style.pointerEvents='none';
       setTimeout(function(){if(tries>=6)noBtn.style.display='none'},350);
-      $('note0').textContent='이제 좋아요만 남았어 💗';
+      $('note0').textContent='이제 좋아요만 남았어요';
       return;
     }
     noBtn.textContent=msgs[(tries-1)%msgs.length];
     hop();
-    $('note0').textContent='아니요를 '+tries+'번 눌렀어 🥹';
+    $('note0').textContent='아니요를 '+tries+'번 눌렀어요';
   }
   function hop(){
     if(noBtn.parentNode!==document.body){
@@ -169,16 +203,19 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
     noBtn.style.left=(8+Math.random()*Math.max(0,innerWidth-w-16))+'px';
     noBtn.style.top=(8+Math.random()*Math.max(0,innerHeight-h-16))+'px';
   }
-  noBtn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&tries<6&&Math.random()<.5)hop()});
+  function nudge(){
+    if(noBtn.parentNode!==document.body){hop();return}
+    var r=noBtn.getBoundingClientRect(),dirs=[[-1,0],[1,0],[0,-1],[0,1]],d=dirs[Math.floor(Math.random()*4)],dist=70+Math.random()*80;
+    var x=Math.min(Math.max(8,r.left+d[0]*dist),innerWidth-r.width-8),y=Math.min(Math.max(8,r.top+d[1]*dist),innerHeight-r.height-8);
+    noBtn.style.left=x+'px';noBtn.style.top=y+'px';
+  }
   noBtn.addEventListener('pointerdown',dodge);
   noBtn.addEventListener('click',function(e){e.preventDefault();if(e.detail===0)dodge(e)});
   yesBtn.addEventListener('click',function(){
-    var n=tries>=6?50:18;
+    var n=12;
     for(var i=0;i<n;i++)setTimeout(function(){heart(true)},i*50);
-    if(tries>=6){
-      var b=$('big');b.classList.add('on');
-      setTimeout(function(){b.classList.remove('on');go(1)},2600);
-    }else go(1);
+    var b=$('big');b.classList.add('on');
+    setTimeout(function(){b.classList.remove('on');go(1)},2600);
   });
 
   /* 2단계: 날짜 */
@@ -189,7 +226,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
   }
   function setDate(v){
     state.date=v;$('date').value=v;
-    var b=$('n1');b.disabled=!v;b.textContent=v?'이 날 만나요 💌':'아직 날짜를 고르지 않았어';
+    var b=$('n1');b.disabled=!v;b.textContent=v?'이 날로 할게요':'아직 날짜를 고르지 않았어요';
   }
   var today=new Date();$('date').min=fmt(today);
   [].forEach.call($('chips').children,function(c){
@@ -215,12 +252,12 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
         [].forEach.call(box.children,function(x){x.classList.remove('sel')});
         c.classList.add('sel');state[key]=c.textContent;
         var ok=state.act&&state.time,b=$('n2');
-        b.disabled=!ok;b.textContent=ok?'약속 잡기 ♥':(state.act?'시간도 골라줘':'하나씩 골라줘');
+        b.disabled=!ok;b.textContent=ok?'약속 잡기 ♥':(state.act?'시간도 골라줘요':'하나씩 골라줘');
       });
     });
   }
   pick($('times'),'time');
-  function upd(){var ok=state.act&&state.time,b=$('n2');b.disabled=!ok;b.textContent=ok?'이걸로 할래 💗':(state.act?'시간도 골라줘':'먹고 싶은 걸 골라줘')}
+  function upd(){var ok=state.act&&state.time,b=$('n2');b.disabled=!ok;b.textContent=ok?'이걸로 할래요':(state.act?'시간도 골라줘요':'먹고 싶은 걸 골라줘요')}
   [].forEach.call($('foods').children,function(c){
     c.addEventListener('click',function(){
       c.classList.toggle('sel');
@@ -230,32 +267,31 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--pink2);outline-
   });
   [].forEach.call($('times').children,function(c){c.addEventListener('click',upd)});
   $('n2').addEventListener('click',function(){
-    var t='💌 데이트 약속\n📅 '+label(state.date)+' '+state.time+'\n🍽️ '+state.act+'\n\n그날 꼭 만나요!';
-    $('sum').innerHTML='📅 '+label(state.date)+' · '+state.time+'<br>🍽️ '+state.act;
+    var t='데이트 약속\n'+label(state.date)+' '+state.time+'\n🍽️ '+state.act+'\n\n누나, 그날 꼭 만나요!';
+    $('sum').innerHTML=''+label(state.date)+' · '+state.time+'<br>🍽️ '+state.act;
     $('sum').dataset.t=t;
-    for(var i=0;i<40;i++)setTimeout(function(){heart(true)},i*70);
-    go(3);
+        go(3);
   });
 
   /* 4단계 */
   function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1800)}
   $('copy').addEventListener('click',function(){
     var t=$('sum').dataset.t||'';
-    function ok(){toast('복사했어! 이제 붙여넣어서 보내줘 💗')}
+    function ok(){toast('복사했어요! 붙여넣어서 보내줘요')}
     try{navigator.clipboard.writeText(t).then(ok,fallback)}catch(e){fallback()}
     function fallback(){
       var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();
-      try{document.execCommand('copy');ok()}catch(e){toast('복사가 막혀 있어. 직접 적어서 보내줘!')}
+      try{document.execCommand('copy');ok()}catch(e){toast('복사가 막혀 있어요. 직접 적어서 보내줘요!')}
       a.remove();
     }
   });
   $('again').addEventListener('click',function(){
     state={date:'',act:'',time:''};tries=0;
-    noBtn.textContent='아니요 👋';noBtn.style.cssText='';$('row0').appendChild(noBtn);yesBtn.style.transform='';yesBtn.style.margin='';
-    $('note0').textContent='승낙하지 않아도 괜찮아 🥲';
+    noBtn.textContent='아니요';noBtn.style.cssText='';$('row0').appendChild(noBtn);yesBtn.style.transform='';yesBtn.style.margin='';
+    $('note0').textContent='승낙 안 해도 괜찮아요';
     setDate('');
     [].forEach.call(document.querySelectorAll('.chip.sel,.food.sel'),function(x){x.classList.remove('sel')});
-    $('n2').disabled=true;$('n2').textContent='먹고 싶은 걸 골라줘';
+    $('n2').disabled=true;$('n2').textContent='먹고 싶은 걸 골라줘요';
     go(0);
   });
 })();
